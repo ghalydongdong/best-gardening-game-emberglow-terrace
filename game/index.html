@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberglow Terrace — a rooftop gardening game</title>
+<style>
+  html, body { margin:0; padding:0; background:#1a1226; height:100%; overflow:hidden;
+    font-family:"Segoe UI", system-ui, sans-serif; color:#f3eeda; }
+  #wrap { position:relative; width:960px; height:600px; margin:12px auto; }
+  canvas { display:block; background:#2b1e4a; border-radius:10px;
+    box-shadow:0 10px 40px rgba(0,0,0,.55); }
+  .panel { background:rgba(24,14,34,.85); border:1px solid #6b4a6e; border-radius:9px;
+    padding:7px 11px; pointer-events:none; }
+  /* ---------- Season calendar ---------- */
+  #cal { position:absolute; left:14px; top:12px; min-width:250px; }
+  #cal .season { font-size:14px; font-weight:800; letter-spacing:.6px; color:#ffd968; }
+  #cal .dayline { font-size:12px; color:#e6dfc8; margin-top:1px; }
+  #pips { display:flex; gap:3px; margin-top:6px; }
+  #pips i { width:12px; height:12px; border-radius:50%; background:#3c2a4a; border:1px solid #241a38; }
+  #pips i.done { background:#8fbf5a; }
+  #pips i.today { background:#ffd968; box-shadow:0 0 7px #ffd968; }
+  #sunbar { height:8px; background:#2c1e3e; border-radius:5px; margin-top:7px; overflow:hidden; }
+  #sunfill { height:100%; width:0%; background:linear-gradient(90deg,#ffd968,#e08a4c,#7a3b5e); }
+  #weather { font-size:12px; font-weight:700; margin-top:5px; color:#bfe3ff; }
+  /* ---------- Purse ---------- */
+  #purse { position:absolute; right:14px; top:12px; text-align:right; }
+  #purse .coins { font-size:19px; font-weight:800; color:#ffd968; }
+  #purse .goal { font-size:11.5px; color:#d8d2ba; margin-top:2px; }
+  #compost { font-size:11.5px; color:#d8c9a0; margin-top:2px; }
+  /* ---------- Message ---------- */
+  #msg { position:absolute; left:50%; top:118px; transform:translateX(-50%);
+    background:rgba(24,14,34,.88); border:1px solid #6b4a6e; border-radius:8px;
+    padding:5px 12px; font-size:13px; font-weight:700; color:#ffe9a0;
+    transition:opacity .4s; pointer-events:none; white-space:nowrap; }
+  /* ---------- Inventories ---------- */
+  .inv { position:absolute; bottom:12px; display:flex; gap:5px; align-items:flex-end; pointer-events:none; }
+  #inv-seeds { left:14px; }
+  #inv-basket { right:14px; }
+  .inv .cap { font-size:10px; font-weight:800; letter-spacing:.7px; color:#cfc9ae;
+    text-transform:uppercase; margin-bottom:5px; text-shadow:0 1px 3px #000; }
+  .slot { background:rgba(20,12,30,.88); border:1px solid #6b4a6e; border-radius:8px;
+    padding:4px 6px; font-size:12px; font-weight:700; min-width:44px; text-align:center;
+    pointer-events:auto; cursor:pointer; }
+  .slot small { display:block; font-size:9px; font-weight:600; color:#b9b294; letter-spacing:.4px; }
+  .slot.sel { border-color:#ffd968; box-shadow:0 0 9px rgba(255,217,104,.55); }
+  /* ---------- Tools ---------- */
+  #tools { position:absolute; left:50%; bottom:64px; transform:translateX(-50%);
+    display:flex; gap:5px; pointer-events:none; }
+  .tool { background:rgba(20,12,30,.9); border:1px solid #6b4a6e; border-radius:9px;
+    padding:5px 8px; font-size:12px; font-weight:700; text-align:center; cursor:pointer;
+    pointer-events:auto; min-width:62px; color:#f3eeda; }
+  .tool small { display:block; font-size:9.5px; color:#b9b294; font-weight:600; }
+  .tool.sel { border-color:#ffd968; box-shadow:0 0 10px rgba(255,217,104,.55); background:rgba(52,40,16,.92); }
+  #canmeter { height:5px; background:#22303c; border-radius:3px; margin-top:4px; overflow:hidden; }
+  #canfill { height:100%; width:100%; background:#57b6e8; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="960" height="600"></canvas>
+  <div id="cal" class="panel">
+    <div class="season" id="season">🌇 Late Summer — Day 1 of 10</div>
+    <div class="dayline" id="dayline"></div>
+    <div id="pips"></div>
+    <div id="sunbar"><div id="sunfill"></div></div>
+    <div id="weather"></div>
+  </div>
+  <div id="purse" class="panel">
+    <div class="coins" id="coins">🪙 30</div>
+    <div class="goal" id="goal"></div>
+    <div id="compost"></div>
+  </div>
+  <div id="msg"></div>
+  <div id="inv-seeds" class="inv"></div>
+  <div id="inv-basket" class="inv"></div>
+  <div id="tools"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
